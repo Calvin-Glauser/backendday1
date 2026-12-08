@@ -75,16 +75,13 @@ function showGuessPlot(guessHistory) {
 async function main() {
     const guessHistory = [];
 
-    while (true) {
-        const guess = Number(await rl.question('Guess a number between 1 and 100: '));
+    for (let turns = 1; turns <= 10; turns++) {
+        const guess = Number(await rl.question(`Guess a number between 1 and 100 (Turn ${turns}/10): `));
 
-    while (turns < 10) {
-        const guess = Number(await rl.question(`Guess a number between 1 and 100 (Turn ${turns + 1}/5): `));
         if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
             console.log('Please enter a whole number between 1 and 100.');
-            
+            turns--;
             continue;
-
         }
 
         const distance = Math.abs(answer - guess);
@@ -94,15 +91,15 @@ async function main() {
 
         if (guess === answer) {
             console.log(
-    '\x1b[32m' +
-    ' ██████╗ ██████╗ ██████╗ ██████╗ ███████╗ ██████╗████████╗\n' +
-    '██╔════╝██╔═══██╗██╔══██╗██╔══██╗██╔════╝██╔════╝╚══██╔══╝\n' +
-    '██║     ██║   ██║██████╔╝██████╔╝█████╗  ██║        ██║   \n' +
-    '██║     ██║   ██║██╔══██╗██╔══██╗██╔════╝  ██║        ██║   \n' +
-    '╚██████╗╚██████╔╝██║  ██║██║  ██║███████╗╚██████╗   ██║   \n' +
-    ' ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝   \n' +
-    '\x1b[0m'
-);
+                '\x1b[32m' +
+                ' ██████╗ ██████╗ ██████╗ ██████╗ ███████╗ ██████╗████████╗\n' +
+                '██╔════╝██╔═══██╗██╔══██╗██╔══██╗██╔════╝██╔════╝╚══██╔══╝\n' +
+                '██║     ██║   ██║██████╔╝██████╔╝█████╗  ██║        ██║   \n' +
+                '██║     ██║   ██║██╔══██╗██╔══██╗██╔════╝  ██║        ██║   \n' +
+                '╚██████╗╚██████╔╝██║  ██║██║  ██║███████╗╚██████╗   ██║   \n' +
+                ' ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝   \n' +
+                '\x1b[0m'
+            );
             rl.close();
             return;
         }
@@ -112,15 +109,19 @@ async function main() {
         else if (distance <= 20) console.log('Warm!');
         else if (distance <= 40) console.log('Cold!');
         else if (distance <= 60) console.log('FRIGID!');
-        else console.log('\x1b[1;31m' +
-        '██████╗  ██████╗  ██╗   ██╗ ██╗  ██╗\n' +
-        '██╔══██╗ ██╔══██╗ ██║   ██║ ██║  ██║\n' +
-        '████████║ ██████╔╝ ██║   ██║ ██████║\n' +
-        '██╔══██╗ ██╔══██╗ ██║   ██║ ██║  ██║\n' +
-        '╚═════╝  ╚═╝  ╚═╝  ╚═════╝  ╚═╝  ╚═╝\n' +
-        '       you suck at this game\x1b[0m');
+        else {
+            console.log(
+                '\x1b[1;31m' +
+                '██████╗  ██████╗  ██╗   ██╗ ██╗  ██╗\n' +
+                '██╔══██╗ ██╔══██╗ ██║   ██║ ██║  ██║\n' +
+                '████████║ ██████╔╝ ██║   ██║ ██████║\n' +
+                '██╔══██╗ ██╔══██╗ ██║   ██║ ██║  ██║\n' +
+                '╚═════╝  ╚═╝  ╚═╝  ╚═════╝  ╚═╝  ╚═╝\n' +
+                '       you suck at this game\x1b[0m'
+            );
+        }
 
-        if (turns === 5) {
+        if (turns === 10) {
             console.log(`Out of turns! The answer was ${answer}.`);
         }
     }
